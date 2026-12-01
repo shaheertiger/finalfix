@@ -1,4 +1,4 @@
-import { BUSINESS, PHONE_HREF } from '../data/business';
+import { BUSINESS, PHONE_HREF, SMS_HREF } from '../data/business';
 import { HOME_FAQS, PROCESS_STEPS } from '../data/home';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
@@ -7,7 +7,7 @@ import { SERVICE_AREA_PATH } from '../data/routes';
 import { esc } from '../lib/html';
 import { homeSchemas } from '../lib/schema';
 import type { PageDef } from './layout';
-import { faqList, heroQuote, quoteSection } from './partials';
+import { ESTIMATE_ANCHOR, ctaRow, faqList, heroQuote, quoteSection } from './partials';
 
 export function homePage(): PageDef {
   const serviceCards = SERVICES.map(
@@ -38,23 +38,55 @@ export function homePage(): PageDef {
   const featuredReviews = REVIEWS.slice(0, FEATURED).map(reviewCard).join('\n      ');
   const moreReviews = REVIEWS.slice(FEATURED).map(reviewCard).join('\n      ');
 
+  const estimateHref = `#${ESTIMATE_ANCHOR}`;
+
+  // Small row of reviewer faces beside the hero promise list, linking to the reviews.
+  const proofFaces = REVIEWS.slice(0, 5)
+    .map((r) => `<img src="/images/reviews/${esc(r.photo)}" alt="" width="40" height="40">`)
+    .join('');
+
   const cities = CITIES.map((c) => `<li>${esc(c)}</li>`).join('');
 
   const body = `
-<section class="hero" id="top" aria-labelledby="hero-title">
+<section class="hero hero-home" id="top" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="eyebrow">${esc(BUSINESS.name)}</p>
     <h1 id="hero-title">Roof repair &amp; replacement <span class="accent">Fixed right. Final.</span></h1>
     <p class="lead speakable">Roof replacement, repair and exterior construction for homeowners across Southern Ontario, within 100 miles of Toronto and London.</p>
-    <div class="cta-row hero-call">
-      <a class="btn btn-lg btn-outline" href="${PHONE_HREF}">Call ${BUSINESS.phoneDisplay}</a>
-    </div>
   </div>
   ${heroQuote()}
+  <div class="hero-trust">
+    <ul class="promise-list" aria-label="What you can expect">
+      <li>Free, written estimate with no obligation</li>
+      <li>Photos and your OK before any extra work</li>
+      <li>Your yard, plants and driveway protected</li>
+      <li>Site cleaned up and walked through with you</li>
+    </ul>
+    <a class="proof" href="#reviews">
+      <span class="proof-faces">${proofFaces}</span>
+      <span>Read ${REVIEWS.length} homeowner reviews</span>
+    </a>
+    <p class="leak-line">Roof leaking right now? <a href="${PHONE_HREF}">Call ${BUSINESS.phoneDisplay}</a> or <a href="${SMS_HREF}">text a photo</a></p>
+  </div>
 </section>
 
-<section class="section section-light" id="services" aria-labelledby="services-title">
-  <p class="eyebrow eyebrow-blue">What we do</p>
+<section class="section section-light section-reviews" id="reviews" aria-labelledby="reviews-title">
+  <p class="eyebrow eyebrow-blue">Reviews</p>
+  <h2 id="reviews-title">What homeowners say</h2>
+  <div class="review-grid">
+      ${featuredReviews}
+  </div>
+  <details class="more-reviews">
+    <summary>Read ${REVIEWS.length - FEATURED} more reviews</summary>
+    <div class="review-grid">
+      ${moreReviews}
+    </div>
+  </details>
+  ${ctaRow(estimateHref)}
+</section>
+
+<section class="section section-panel" id="services" aria-labelledby="services-title">
+  <p class="eyebrow">What we do</p>
   <h2 id="services-title">Services</h2>
   <div class="card-grid">
       ${serviceCards}
@@ -67,21 +99,10 @@ export function homePage(): PageDef {
   <ol class="steps">
       ${steps}
   </ol>
+  ${ctaRow(estimateHref, true)}
 </section>
 
-<section class="section section-light" id="reviews" aria-labelledby="reviews-title">
-  <p class="eyebrow eyebrow-blue">Reviews</p>
-  <h2 id="reviews-title">What homeowners say</h2>
-  <div class="review-grid">
-      ${featuredReviews}
-  </div>
-  <details class="more-reviews">
-    <summary>Read ${REVIEWS.length - FEATURED} more reviews</summary>
-    <div class="review-grid">
-      ${moreReviews}
-    </div>
-  </details>
-</section>
+
 
 <section class="section section-panel split" id="area" aria-labelledby="area-title">
   <div>

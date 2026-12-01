@@ -354,6 +354,154 @@ p {
 }
 
 
+/* Homepage hero: copy and promises on the left, form on the right. */
+.hero-home {
+  padding-top: 32px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  grid-template-areas:
+    'copy form'
+    'trust form';
+  align-items: start;
+  row-gap: 32px;
+}
+
+.hero-home .hero-copy {
+  grid-area: copy;
+  align-self: end;
+}
+
+.hero-home .hero-quote {
+  grid-area: form;
+}
+
+.hero-home h1 {
+  font-size: clamp(44px, 5.6vw, 84px);
+}
+
+.hero-home .lead {
+  margin: 22px 0 0;
+}
+
+.hero-trust {
+  grid-area: trust;
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.promise-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.promise-list li {
+  position: relative;
+  padding-left: 34px;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.promise-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--blue) no-repeat center / 14px
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3 3 7-7' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.proof {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.proof:hover {
+  color: #fff;
+}
+
+.proof span:last-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.proof-faces {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.proof-faces img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+  object-fit: cover;
+}
+
+.proof-faces img + img {
+  margin-left: -12px;
+}
+
+.leak-line {
+  padding: 14px 18px;
+  border-left: 3px solid var(--blue-light);
+  background: rgba(27, 95, 214, 0.12);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.leak-line a {
+  font-weight: 700;
+}
+
+/* Compact first-fold form: two fields per row, even on a phone. */
+.quote-form-compact .field-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Mid-page call to action. */
+.cta-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 40px;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+.cta-inline a:not(.btn) {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.cta-inline-dark {
+  color: var(--text-muted);
+}
+
+.cta-inline-dark a:not(.btn) {
+  color: var(--blue-light);
+}
+
+@media (max-width: 900px) {
+  .hero-home {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'copy'
+      'form'
+      'trust';
+  }
+}
+
 /* ── Cards ───────────────────────────────────────────────── */
 
 .card-grid {
@@ -959,6 +1107,32 @@ p {
     grid-template-columns: 1fr;
   }
 
+  /* Featured reviews: a swipeable row instead of a long stack. */
+  .section-reviews > .review-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter);
+    scroll-padding: 0 var(--gutter);
+    gap: 12px;
+    background: none;
+    border: 0;
+    scrollbar-width: none;
+  }
+
+  .section-reviews > .review-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .section-reviews > .review-grid .review {
+    scroll-snap-align: center;
+    border: 2px solid var(--light-line);
+  }
+
   .review {
     padding: 26px 22px;
   }
@@ -1039,6 +1213,53 @@ p {
   .hero-split .lead {
     order: 2;
     margin-top: 24px;
+  }
+
+  /* Homepage: headline, then the form, then the intro and promises. */
+  .hero-home .hero-copy {
+    display: contents;
+  }
+
+  .hero-home {
+    grid-template-areas: none;
+    row-gap: 0;
+  }
+
+  .hero-home .eyebrow {
+    display: none;
+  }
+
+  .hero-home h1 {
+    order: 0;
+  }
+
+  .hero-home .hero-quote {
+    grid-area: auto;
+    order: 1;
+    margin-top: 18px;
+  }
+
+  .hero-home .lead {
+    order: 2;
+    margin-top: 28px;
+  }
+
+  .hero-trust {
+    grid-area: auto;
+    order: 3;
+    margin-top: 24px;
+  }
+
+  .promise-list li {
+    font-size: 17px;
+  }
+
+  .cta-inline {
+    margin-top: 28px;
+  }
+
+  .cta-inline .btn {
+    width: 100%;
   }
 
   /* The bottom bar already offers Call. */
