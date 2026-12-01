@@ -427,6 +427,102 @@ p {
   color: var(--blue);
 }
 
+/* ── Reviews ─────────────────────────────────────────────── */
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2px;
+  background: var(--light-line);
+  border: 2px solid var(--light-line);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 32px 30px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.review blockquote {
+  margin: 0;
+}
+
+.review blockquote p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.review blockquote p::before {
+  content: '\201C';
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 0.6;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.review figcaption {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--light-line);
+}
+
+.review-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.more-reviews {
+  margin-top: 24px;
+}
+
+.more-reviews summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  padding: 14px 24px;
+  border: 2px solid var(--blue);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.more-reviews summary::-webkit-details-marker {
+  display: none;
+}
+
+.more-reviews summary:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+.more-reviews[open] summary {
+  margin-bottom: 24px;
+}
+
 /* ── Process steps ───────────────────────────────────────── */
 
 .steps {
@@ -859,6 +955,14 @@ p {
 /* ── Small screens ───────────────────────────────────────── */
 
 @media (max-width: 640px) {
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review {
+    padding: 26px 22px;
+  }
+
   /* Compact header: logo + estimate button. Sections are linked from the page body and footer. */
   .topbar,
   .primary-nav {

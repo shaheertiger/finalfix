@@ -2,6 +2,7 @@ import { BUSINESS, PHONE_HREF } from '../data/business';
 import { HOME_FAQS, PROCESS_STEPS } from '../data/home';
 import { SERVICES } from '../data/services';
 import { CITIES } from '../data/cities';
+import { REVIEWS, type Review } from '../data/reviews';
 import { SERVICE_AREA_PATH } from '../data/routes';
 import { esc } from '../lib/html';
 import { homeSchemas } from '../lib/schema';
@@ -25,6 +26,17 @@ export function homePage(): PageDef {
         <p>${esc(step.body)}</p>
       </li>`,
   ).join('\n      ');
+
+  const reviewCard = (r: Review) => `<figure class="review">
+        <blockquote><p>${esc(r.text)}</p></blockquote>
+        <figcaption>
+          <img src="/images/reviews/${esc(r.photo)}" alt="" width="56" height="56" loading="lazy" decoding="async">
+          <span class="review-name">${esc(r.name)}</span>
+        </figcaption>
+      </figure>`;
+  const FEATURED = 6;
+  const featuredReviews = REVIEWS.slice(0, FEATURED).map(reviewCard).join('\n      ');
+  const moreReviews = REVIEWS.slice(FEATURED).map(reviewCard).join('\n      ');
 
   const cities = CITIES.map((c) => `<li>${esc(c)}</li>`).join('');
 
@@ -55,6 +67,20 @@ export function homePage(): PageDef {
   <ol class="steps">
       ${steps}
   </ol>
+</section>
+
+<section class="section section-light" id="reviews" aria-labelledby="reviews-title">
+  <p class="eyebrow eyebrow-blue">Reviews</p>
+  <h2 id="reviews-title">What homeowners say</h2>
+  <div class="review-grid">
+      ${featuredReviews}
+  </div>
+  <details class="more-reviews">
+    <summary>Read ${REVIEWS.length - FEATURED} more reviews</summary>
+    <div class="review-grid">
+      ${moreReviews}
+    </div>
+  </details>
 </section>
 
 <section class="section section-panel split" id="area" aria-labelledby="area-title">
