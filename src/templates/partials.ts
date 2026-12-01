@@ -25,6 +25,7 @@ export function header(estimateHref: string): string {
   </a>
   <nav class="primary-nav" aria-label="Primary">
     <a href="/#services">Services</a>
+    <a href="/#reviews">Reviews</a>
     <a href="/#process">Process</a>
     <a href="${SERVICE_AREA_PATH}">Service Area</a>
     <a href="${estimateHref}">Contact</a>
@@ -88,14 +89,33 @@ export const ESTIMATE_ANCHOR = 'estimate';
  * `messageRows` sets the details box height (shorter in the first fold).
  * `selectedService` pre-selects that service in the dropdown.
  * Only name, phone and city are required, to keep it quick on a phone.
+ * `compact` drops the optional email and details fields (first-fold form),
+ * so the submit button stays inside the first screen on a phone.
  */
-export function quoteForm(prefix: string, messageRows = 3, selectedService?: string): string {
+export function quoteForm(
+  prefix: string,
+  messageRows = 3,
+  selectedService?: string,
+  compact = false,
+): string {
   const id = (name: string) => `${prefix}-${name}`;
   const serviceOptions = SERVICES.map(
     (s) => `<option${s.name === selectedService ? ' selected' : ''}>${esc(s.name)}</option>`,
   ).join('');
 
-  return `<form class="quote-form" action="${esc(QUOTE_FORM_ACTION)}" method="POST">
+  const optionalFields = compact
+    ? ''
+    : `
+        <div class="field">
+          <label for="${id('email')}">Email <span class="optional">(optional)</span></label>
+          <input id="${id('email')}" type="email" name="email" autocomplete="email" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="${id('message')}">Details <span class="optional">(optional)</span></label>
+          <textarea id="${id('message')}" name="message" rows="${messageRows}" placeholder="Leak, missing shingles, full replacement…"></textarea>
+        </div>`;
+
+  return `<form class="quote-form${compact ? ' quote-form-compact' : ''}" action="${esc(QUOTE_FORM_ACTION)}" method="POST">
         <input type="hidden" name="access_key" value="${esc(QUOTE_FORM_ACCESS_KEY)}">
         <input type="hidden" name="subject" value="New estimate request from ${esc(BUSINESS.shortName)} website">
         <input type="hidden" name="from_name" value="${esc(BUSINESS.shortName)} website">
@@ -121,16 +141,9 @@ export function quoteForm(prefix: string, messageRows = 3, selectedService?: str
             <select id="${id('service')}" name="service">${serviceOptions}<option>Not sure / other</option></select>
           </div>
         </div>
-        <div class="field">
-          <label for="${id('email')}">Email <span class="optional">(optional)</span></label>
-          <input id="${id('email')}" type="email" name="email" autocomplete="email" enterkeyhint="next">
-        </div>
-        <div class="field">
-          <label for="${id('message')}">Details <span class="optional">(optional)</span></label>
-          <textarea id="${id('message')}" name="message" rows="${messageRows}" placeholder="Leak, missing shingles, full replacement…"></textarea>
-        </div>
+        ${optionalFields}
         <button class="btn-block btn-solid" type="submit">Get My Free Estimate</button>
-        <p class="form-note" role="status" aria-live="polite">Free estimate. No obligation.</p>
+        <p class="form-note" role="status" aria-live="polite">Free and no obligation. We only use your number to reach you about your roof.</p>
       </form>`;
 }
 
@@ -141,9 +154,17 @@ export function quoteForm(prefix: string, messageRows = 3, selectedService?: str
 export function heroQuote(selectedService?: string): string {
   return `<div class="quote-panel hero-quote" id="${ESTIMATE_ANCHOR}">
     <h2 class="hero-quote-title">Get your free estimate</h2>
-    <p class="hero-quote-sub">Tell us about your roof and we will get back to you.</p>
-    ${quoteForm('hq', 2, selectedService)}
-    <p class="hero-quote-call">Prefer to talk? <a href="${PHONE_HREF}">Call ${BUSINESS.phoneDisplay}</a></p>
+    <p class="hero-quote-sub">Four quick fields. We will call or text you to book a time.</p>
+    ${quoteForm('hq', 2, selectedService, true)}
+    <p class="hero-quote-call">Prefer to talk? <a href="${PHONE_HREF}">Call ${BUSINESS.phoneDisplay}</a> or <a href="${SMS_HREF}">text us</a></p>
+  </div>`;
+}
+
+/** Mid-page call to action: estimate button plus call link. */
+export function ctaRow(estimateHref: string, dark = false): string {
+  return `<div class="cta-inline${dark ? ' cta-inline-dark' : ''}">
+    <a class="btn btn-lg" href="${estimateHref}">Get my free estimate</a>
+    <span>or call <a href="${PHONE_HREF}">${BUSINESS.phoneDisplay}</a></span>
   </div>`;
 }
 
